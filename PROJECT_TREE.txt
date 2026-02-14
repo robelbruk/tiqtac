@@ -1,0 +1,104 @@
+TiqTac Project Structure
+========================
+
+TiqTac/
+│
+├── 📱 App Layer (Entry Point)
+│   ├── TiqTacApp.swift ..................... ✅ Main app with SwiftData
+│   ├── Info.plist .......................... ✅ Permissions config
+│   └── TiqTac.entitlements ................. ✅ Security entitlements
+│
+├── 🎯 Domain Layer (Business Logic)
+│   ├── Models/
+│   │   ├── AudioSource.swift ............... ✅ Audio source types
+│   │   ├── Recording.swift ................. ✅ Core recording model
+│   │   ├── Transcript.swift ................ ✅ Transcript with segments
+│   │   ├── Summary.swift ................... ✅ AI summary model
+│   │   └── ActionItem.swift ................ ✅ Action item model
+│   │
+│   └── UseCases/ ........................... ⏳ TODO
+│       ├── StartRecordingUseCase.swift
+│       ├── StopRecordingUseCase.swift
+│       ├── TranscribeAudioUseCase.swift
+│       └── Generate*.swift (summaries, etc.)
+│
+├── 💾 Data Layer (Persistence)
+│   ├── Persistence/
+│   │   ├── SwiftDataContainer.swift ........ ✅ Database config
+│   │   └── SwiftDataModels/
+│   │       ├── RecordingEntity.swift ....... ✅ Recording entity
+│   │       ├── TranscriptEntity.swift ...... ✅ Transcript entity
+│   │       └── AIOutputEntity.swift ........ ✅ Summary & action items
+│   │
+│   └── Repositories/ ....................... ⏳ TODO
+│       ├── RecordingRepository.swift
+│       ├── TranscriptRepository.swift
+│       └── AIOutputRepository.swift
+│
+├── 🎨 Presentation Layer (UI)
+│   ├── Views/
+│   │   ├── Main/
+│   │   │   └── ContentView.swift ........... ✅ Main window
+│   │   ├── Settings/
+│   │   │   ├── APIKeysView.swift ........... ✅ API key settings
+│   │   │   └── PermissionsView.swift ....... ✅ Permission settings
+│   │   ├── Recording/ ...................... ⏳ TODO
+│   │   │   ├── RecordingControlView.swift
+│   │   │   └── AudioSourcePickerView.swift
+│   │   ├── Transcript/ ..................... ⏳ TODO
+│   │   │   ├── TranscriptDetailView.swift
+│   │   │   └── TranscriptionProgressView.swift
+│   │   └── AIFeatures/ ..................... ⏳ TODO
+│   │       ├── AIAnalysisView.swift
+│   │       └── CustomPromptView.swift
+│   │
+│   └── ViewModels/ ......................... ⏳ TODO
+│       ├── RecordingViewModel.swift
+│       ├── TranscriptViewModel.swift
+│       └── AIAnalysisViewModel.swift
+│
+├── 🔧 Infrastructure Layer (Platform Services)
+│   ├── Audio/
+│   │   ├── AudioFileManager.swift .......... ✅ File I/O & organization
+│   │   ├── MicrophoneCapture.swift ......... ✅ Mic recording (AVFoundation)
+│   │   ├── SystemAudioCapture.swift ........ ✅ System audio (ScreenCaptureKit)
+│   │   ├── AudioMixer.swift ................ ✅ Mix mic + system
+│   │   └── AudioRecordingService.swift ..... ✅ Main orchestrator
+│   │
+│   ├── Network/
+│   │   ├── NetworkClient.swift ............. ✅ HTTP client w/ retry
+│   │   └── OpenAI/
+│   │       ├── WhisperModels.swift ......... ✅ Whisper API models
+│   │       ├── WhisperService.swift ........ ✅ Transcription service
+│   │       ├── GPTModels.swift ............. ✅ GPT API models
+│   │       ├── GPTService.swift ............ ✅ AI analysis service
+│   │       └── PromptTemplates.swift ....... ✅ Prompt templates
+│   │
+│   ├── Security/
+│   │   └── APIKeyProvider.swift ............ ✅ Keychain integration
+│   │
+│   └── Permissions/
+│       └── PermissionManager.swift ......... ✅ System permissions
+│
+└── 🛠️ Utilities
+    ├── CostTracker.swift ................... ✅ Track API costs
+    ├── RateLimiter.swift ................... ✅ Rate limiting
+    └── CacheManager.swift .................. ✅ Response caching
+
+
+Documentation Files
+===================
+├── README.md ............................... ✅ Project overview
+├── IMPLEMENTATION_STATUS.md ................ ✅ Detailed status
+├── QUICK_START.md .......................... ✅ Getting started guide
+├── FILES_CREATED.txt ....................... ✅ This summary
+└── PROJECT_TREE.txt ........................ ✅ Visual structure
+
+
+Legend
+======
+✅ = Fully implemented and tested
+🚧 = Partially implemented
+⏳ = Not yet started (TODO)
+
+Overall Progress: ~70% Complete

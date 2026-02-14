@@ -1,0 +1,191 @@
+╔════════════════════════════════════════════════════════════════╗
+║              TiqTac - Quick Run Instructions                   ║
+║                  (5-Minute Setup)                              ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 PREREQUISITES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ☐ macOS 14.0 (Sonoma) or later
+  ☐ Xcode 15.0 or later (from Mac App Store)
+  ☐ OpenAI API key (get from platform.openai.com/api-keys)
+
+
+🚀 STEP-BY-STEP GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣  OPEN PROJECT
+
+    Terminal:
+    $ cd /Users/robelbruk/Dev/tiqtac
+    $ open TiqTac.xcodeproj
+
+    ⏱️  Takes: 10 seconds
+
+
+2️⃣  CONFIGURE CODE SIGNING
+
+    In Xcode:
+    1. Click "TiqTac" in Project Navigator (left sidebar)
+    2. Select "TiqTac" target (under TARGETS)
+    3. Click "Signing & Capabilities" tab
+    4. Select your Team (sign in with Apple ID if needed)
+    5. Change Bundle Identifier to: com.yourname.tiqtac
+       (Must be unique!)
+
+    ✅ Look for: Green checkmark next to "Signing Certificate"
+
+    ⏱️  Takes: 2 minutes
+
+
+3️⃣  BUILD THE APP
+
+    In Xcode:
+    Press: Cmd + B
+
+    Or: Menu → Product → Build
+
+    ✅ Look for: "Build Succeeded" in the top bar
+
+    ⏱️  Takes: 30-60 seconds
+
+
+4️⃣  RUN THE APP
+
+    In Xcode:
+    Press: Cmd + R
+
+    Or: Click the Play button (▶️) in toolbar
+
+    ✅ Look for: TiqTac window opens
+
+    ⏱️  Takes: 5 seconds
+
+
+5️⃣  ADD OPENAI API KEY
+
+    Get API Key:
+    1. Visit: https://platform.openai.com/api-keys
+    2. Click "Create new secret key"
+    3. Copy the key (starts with "sk-proj-...")
+
+    Add to TiqTac:
+    1. In TiqTac menu bar → Settings (or Cmd + ,)
+    2. Click "API Keys" tab
+    3. Paste your key
+    4. Click "Save"
+
+    ✅ Look for: Green checkmark "API Key Stored"
+
+    ⏱️  Takes: 2 minutes
+
+
+6️⃣  GRANT PERMISSIONS
+
+    A) Microphone (for mic recording):
+       - Click "Record" button
+       - Select "Microphone"
+       - Click "Start Recording"
+       - System will prompt → Click "OK"
+
+    B) Screen Recording (for system audio):
+       - Select "System Audio" source
+       - Click "Start Recording"
+       - System prompts → Click "Open System Settings"
+       - Toggle TiqTac ON
+       - ⚠️  IMPORTANT: Restart TiqTac (Cmd + Q, then relaunch)
+
+    ✅ Verify in: Settings → Permissions tab
+
+    ⏱️  Takes: 1 minute
+
+
+✨ YOU'RE READY!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Test the app:
+
+1. RECORD A TEST
+   - Click "Record" button
+   - Choose audio source
+   - Speak for 10 seconds
+   - Click "Stop"
+
+2. TRANSCRIBE
+   - Right-click recording → "Transcribe"
+   - Wait ~10 seconds
+   - View transcript with timestamps
+
+3. AI ANALYSIS
+   - Click "AI Analysis" tab
+   - Click "Generate Summary"
+   - See AI-generated insights
+
+
+💡 QUICK TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Audio Sources:
+    🎤 Microphone        → Your mic input
+    🔊 System Audio      → Zoom/Meet/Teams audio
+    🎧 Mic + System      → Both combined
+    📁 Import File       → Use existing audio
+
+  Costs (OpenAI):
+    Transcription: $0.006/minute (~$0.36/hour)
+    AI Summary:    ~$0.08 per summary
+    Total/meeting: ~$0.50 for 1-hour meeting
+
+  Keyboard Shortcuts:
+    Cmd + ,  → Settings
+    Cmd + R  → Run (in Xcode)
+    Cmd + Q  → Quit
+
+
+⚠️  COMMON ISSUES & FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ❌ Build fails with "No such module SwiftData"
+     → Check Deployment Target is macOS 14.0+
+     → Xcode → TiqTac target → General → Minimum Deployments
+
+  ❌ "Code signing failed"
+     → Select your Team in Signing & Capabilities
+     → Change Bundle Identifier to something unique
+
+  ❌ System audio doesn't record
+     → Grant Screen Recording permission
+     → ⚠️  Restart the app! (Required)
+
+  ❌ "No API key found"
+     → Add OpenAI key in Settings → API Keys
+
+  ❌ Transcription fails
+     → Check internet connection
+     → Verify API key is valid
+     → Ensure OpenAI account has credits
+
+
+📚 NEED MORE HELP?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Detailed Guide:     HOW_TO_RUN.md
+  Full Features:      COMPLETION_SUMMARY.md
+  Future Roadmap:     IMPLEMENTATION_STATUS.md
+  Project Overview:   README.md
+
+
+🎯 EXPECTED TIMELINE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  First Time Setup:    ~5 minutes
+  Record Test:         ~1 minute
+  Transcribe:          ~10 seconds
+  Generate Summary:    ~5 seconds
+
+  TOTAL:              ~7 minutes from zero to working!
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                        ENJOY TIQTAC! 🎉
+           Your AI-Powered Meeting Recorder is Ready!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
